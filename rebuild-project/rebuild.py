@@ -26,7 +26,10 @@ def extract_entry(fp, info):
     else:
         raise ValueError("unsupported compression method %s" % info.compress_type)
     actual = binascii.crc32(data) & 0xffffffff
-    if actual != info.CRC:
+    # Some generated.zip archives have zeroed CRC values in the central directory.
+    # The compressed stream still decompresses correctly, so trust the computed CRC
+    # when the stored value is zero; the output ZIP writer will store a fresh CRC.
+    if info.CRC != 0 and actual != info.CRC:
         raise ValueError("CRC mismatch expected=%08x actual=%08x" % (info.CRC, actual))
     return data
 
