@@ -1,6 +1,11 @@
 name: Rebuild resource pack
 
 on:
+  push:
+    paths:
+      - "generated.zip"
+      - "rebuild-project/**"
+      - ".github/workflows/rebuild.yml"
   workflow_dispatch:
 
 permissions:
